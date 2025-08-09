@@ -1,0 +1,30 @@
+package com.example.eclassrecord.room
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import androidx.room.Delete
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface SubjectDao {
+
+    @Insert
+    suspend fun insert(subject: Subject): Long
+
+    @Update
+    suspend fun update(subject: Subject)
+
+    @Delete
+    suspend fun delete(subject: Subject)
+
+    @Query("SELECT * FROM subjects")
+    suspend fun getAllSubjects(): List<Subject>
+
+    @Query("SELECT * FROM subjects ORDER BY subjectName ASC")
+    fun getAllSubjectsFlow(): Flow<List<Subject>>
+
+    @Query("SELECT * FROM subjects WHERE id = :id")
+    suspend fun getSubjectById(id: Long): Subject?
+}
